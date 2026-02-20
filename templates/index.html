@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArmorIQ Secure AI Assistant</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="background"></div>
+
+    <main class="dashboard">
+      <header class="hero">
+        <h1 class="title">ArmorIQ Secure AI Assistant</h1>
+
+        <p class="subtitle">
+          Autonomous agent with real-time policy enforcement and secure
+          execution
+        </p>
+      </header>
+
+      <section class="bento">
+        <div class="card input-card">
+          <form method="POST">
+            <label>Enter your request</label>
+
+            <input
+              type="text"
+              name="request"
+              placeholder="Try: Buy headphones, Buy laptop, Buy phone"
+              required
+            />
+
+            <button type="submit">Execute Secure Action</button>
+          </form>
+        </div>
+
+        {% if result %}
+
+        <div class="card result-card {{ result.status }}">
+          <h2>{{ result.message }}</h2>
+        </div>
+
+        {% endif %} {% if result.logs %}
+
+        <div class="card logs-card">
+          <h3>Execution Trace</h3>
+
+          <div class="log-container">
+            {% for log in result.logs %}
+
+            <div class="log-entry">{{ log }}</div>
+
+            {% endfor %}
+          </div>
+        </div>
+
+        {% endif %}
+
+        <div class="card info-card">
+          <h3>System Status</h3>
+
+          <p>Agent Layer: Active</p>
+          <p>ArmorIQ Policy: Enforced</p>
+          <p>MCP Execution: Secured</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
