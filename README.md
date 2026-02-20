@@ -155,10 +155,15 @@ requirements.txt — Dependencies
 
 ---
 
-## Demo Screenshot
+## Demo Screenshots
 
-![ArmorIQ Assistant UI](Screenshotno1.png)
-![ArmorIQ Assistant UI](Screenshotno1.png)
+### Allowed Execution
+
+![Allowed Execution](Screenshotno1.png)
+
+### Blocked Execution
+
+![Blocked Execution](Screenshotno2.png)
 
 ## How to Run the Project
 
